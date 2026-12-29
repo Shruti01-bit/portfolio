@@ -36,12 +36,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 const {useState,useRef,useEffect}=React, html=htm.bind(React.createElement);
 
 /* EDIT YOUR DETAILS HERE */
-const ME={email:'',linkedin:'',github:'https://github.com/Shruti01-bit'};
+const ME={email:'rajesoni16@gmail.com',linkedin:'https://www.linkedin.com/in/shruti-srivastva',github:'https://github.com/Shruti01-bit'};
 const PROJECTS=[
  ['ResearchIQ','An AI-powered research assistant designed to analyse documents and websites and provide intelligent answers using LLMs and RAG.',['LLMs','RAG','Documents','Web'],'',''],
  ['AI Interview Platform','An intelligent interview application that generates personalised interview questions using candidate resumes and job descriptions.',['Generative AI','Résumé analysis','Job descriptions'],'',''],
  ['AI Data Analyst Agent','A data analysis application that uses Python, Pandas, Plotly and Groq to transform datasets into meaningful insights.',['Python','Pandas','Plotly','Groq'],'',''],
- ['Sonnet','An AI-powered application involving frontend development, backend API integration and deployment.',['Frontend','API integration','Deployment'],'','']
+ ['Support Triage','An application for sorting and prioritising incoming support requests, so urgent issues get attention first.',['Support requests','Categorisation','Prioritisation'],'','']
 ]; /* name, text, tags, repo URL, screenshot (URL or data URI) */
 const SKILLS=[['Development','Python, FastAPI, REST APIs, React, SQL, PostgreSQL'],['Artificial Intelligence','LLMs, RAG, Prompt Engineering, Groq, OpenAI, Claude, MCP'],['Quality Engineering','Manual Testing, API Testing, Postman, Swagger, Playwright basics, pytest basics'],['Data & Analytics','Advanced Excel, Power BI, Data Analysis, Python'],['Tools & Workflow','Git, GitHub, Docker, n8n']];
 const NAV=['About','Expertise','Projects','Experience','Contact'];
@@ -107,13 +107,13 @@ function App(){return html`<div id="top"><${Nav}/><main>
  <p className="text-xs leading-6 border-y border-line py-3 mb-6">${tags.join(' / ')}</p><a className=${link} href=${url||ME.github} target="_blank" rel="noopener noreferrer">${url?'View repository':'Visit my GitHub profile'}<${Icon} n="ArrowUpRight"/></a></div><//>`)}</div></section>
 
  <section id="experience" className="border-t border-line"><div className=${wrap+" grid md:grid-cols-12 gap-10 py-24"}><${H} n="03">Experience<//>
- <ol className="md:col-span-7 md:col-start-6 border-l border-line">${[['Motherson Technology Services','Web Development Internship'],['AI and Software Development','Project-based experience involving backend development, AI integration, prompt engineering and testing.']].map(([a,b])=>html`<li key=${a} className="relative pl-8 pb-14 last:pb-0"><i className="absolute -left-[5px] top-3 w-2.5 h-2.5 rounded-full bg-paper border border-accent"></i><h3 className="font-serif text-3xl">${a}</h3><p className="mt-3 text-muted leading-7">${b}</p></li>`)}</ol></div></section>
+ <ol className="md:col-span-7 md:col-start-6 border-l border-line">${[['IIT Kanpur','Project Associate, working on AI agents and Gen AI tools.'],['Motherson Technology Services','Web Development Internship'],['AI and Software Development','Project-based experience involving backend development, AI integration, prompt engineering and testing.']].map(([a,b])=>html`<li key=${a} className="relative pl-8 pb-14 last:pb-0"><i className="absolute -left-[5px] top-3 w-2.5 h-2.5 rounded-full bg-paper border border-accent"></i><h3 className="font-serif text-3xl">${a}</h3><p className="mt-3 text-muted leading-7">${b}</p></li>`)}</ol></div></section>
 
  <section id="contact" className="border-t border-line bg-wash"><div className=${wrap+" grid lg:grid-cols-12 gap-16 py-24 md:py-32"}>
  <div className="lg:col-span-7"><h2 className="font-serif text-6xl md:text-8xl leading-[.92]">Have an idea? Let’s make it happen.</h2><p className="mt-8 max-w-md leading-8 text-muted">I’m open to interesting opportunities, collaborations, and conversations around technology.</p>
  <ul className="mt-10 space-y-5">${[['Mail','Email',ME.email&&'mailto:'+ME.email],['Github','GitHub',ME.github],['Linkedin','LinkedIn',ME.linkedin]].map(([n,l,u])=>html`<li key=${l} className="flex items-center gap-3 text-sm"><${Icon} n=${n}/>${u?html`<a href=${u} target="_blank" rel="noopener noreferrer" className=${link}>${l}</a>`:html`<span className="text-muted">${l}: to be added</span>`}</li>`)}</ul></div>
  <div className="lg:col-span-5"><${Contact}/></div></div></section></main>
- <footer className=${wrap+" flex flex-wrap justify-between gap-4 py-10 text-xs text-muted"}><span>© 2026 Shruti Srivastava</span><span>Designed with curiosity and built with code.</span></footer></div>`}
+ <footer className=${wrap+" flex flex-wrap justify-between gap-4 py-10 text-xs text-muted"}><span>Thanks for visiting. See you again!</span></footer></div>`}
 
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 </script>
