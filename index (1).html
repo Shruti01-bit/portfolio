@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shruti Srivastava | Software Developer and AI Enthusiast</title>
+<meta name="claude:search" content="A one-page editorial portfolio for Shruti Srivastava, a software developer interested in AI. Visitors read about her skills, projects and experience and can write her a message. Off-white, serif headlines and cobalt accents.">
+<meta name="description" content="Portfolio of Shruti Srivastava: backend development, AI applications, quality engineering and data analytics.">
+<meta property="og:title" content="Shruti Srivastava | Portfolio">
+<meta property="og:description" content="Turning complex ideas into thoughtful digital solutions.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{paper:'var(--paper)',ink:'var(--ink)',muted:'var(--muted)',line:'var(--line)',accent:'var(--accent)',wash:'var(--wash)'},fontFamily:{serif:['"Cormorant Garamond"','Georgia','serif'],sans:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+:root{--paper:#F8F7F4;--ink:#202020;--muted:#6B6B6B;--line:#D9D6CE;--accent:#2F49A8;--wash:#ECEAE3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#181817;--ink:#EEEDE8;--muted:#A3A19B;--line:#393835;--accent:#98ABF2;--wash:#22221F;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#181817;--ink:#EEEDE8;--muted:#A3A19B;--line:#393835;--accent:#98ABF2;--wash:#22221F;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:2rem">Shruti Srivastava, software developer. <a href="https://github.com/Shruti01-bit">GitHub</a></p></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const {useState,useRef,useEffect}=React, html=htm.bind(React.createElement);
+
+/* EDIT YOUR DETAILS HERE */
+const ME={email:'rajesoni16@gmail.com',linkedin:'https://www.linkedin.com/in/shruti-srivastva',github:'https://github.com/Shruti01-bit'};
+const PROJECTS=[
+ ['ResearchIQ','An AI-powered research assistant designed to analyse documents and websites and provide intelligent answers using LLMs and RAG.',['LLMs','RAG','Documents','Web'],'',''],
+ ['AI Interview Platform','An intelligent interview application that generates personalised interview questions using candidate resumes and job descriptions.',['Generative AI','Résumé analysis','Job descriptions'],'',''],
+ ['AI Data Analyst Agent','A data analysis application that uses Python, Pandas, Plotly and Groq to transform datasets into meaningful insights.',['Python','Pandas','Plotly','Groq'],'',''],
+ ['Support Triage','An application for sorting and prioritising incoming support requests, so urgent issues get attention first.',['Support requests','Categorisation','Prioritisation'],'','']
+]; /* name, text, tags, repo URL, screenshot (URL or data URI) */
+const SKILLS=[['Development','Python, FastAPI, REST APIs, React, SQL, PostgreSQL'],['Artificial Intelligence','LLMs, RAG, Prompt Engineering, Groq, OpenAI, Claude, MCP'],['Quality Engineering','Manual Testing, API Testing, Postman, Swagger, Playwright basics, pytest basics'],['Data & Analytics','Advanced Excel, Power BI, Data Analysis, Python'],['Tools & Workflow','Git, GitHub, Docker, n8n']];
+const NAV=['About','Expertise','Projects','Experience','Contact'];
+
+function Icon({n,s=16}){const r=useRef();useEffect(()=>{const d=window.lucide&&lucide.icons[n];if(d&&r.current)r.current.replaceChildren(lucide.createElement(d,{width:s,height:s,'stroke-width':1.4,'aria-hidden':'true'}))},[n]);return html`<span ref=${r} className="inline-flex shrink-0"/>`}
+const go=id=>e=>{e.preventDefault();document.getElementById(id).scrollIntoView();try{history.replaceState(null,'','#'+id)}catch(x){}};
+function Reveal({children,className}){const M=window.Motion;if(!M||M.useReducedMotion&&matchMedia('(prefers-reduced-motion:reduce)').matches)return html`<div className=${className}>${children}</div>`;
+ return html`<${M.motion.div} className=${className} initial=${{y:18}} whileInView=${{y:0}} viewport=${{once:true}} transition=${{duration:.7,ease:'easeOut'}}>${children}<//>`}
+
+const link="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm hover:text-accent hover:border-accent transition-colors";
+const wrap="mx-auto max-w-7xl px-6 md:px-12";
+const H=({n,children})=>html`<div className="md:col-span-4"><p className="text-xs text-accent mb-4">${n}</p><h2 className="font-serif text-5xl md:text-6xl leading-[.95]">${children}</h2></div>`;
+
+function Nav(){const [open,setOpen]=useState(false);
+ return html`<header className="sticky z-20 bg-paper border-b border-line" style=${{top:'env(safe-area-inset-top,0px)'}}><nav aria-label="Main" className=${wrap+" flex flex-wrap items-center justify-between min-h-[72px]"}>
+ <a href="#top" onClick=${go('top')} className="text-sm font-medium tracking-[.18em]">SHRUTI SRIVASTAVA</a>
+ <button className="lg:hidden p-2" aria-label="Toggle menu" aria-expanded=${open} onClick=${()=>setOpen(!open)}><${Icon} n=${open?'X':'Menu'} s=${20}/></button>
+ <div className=${(open?'flex':'hidden')+" lg:flex w-full lg:w-auto flex-col lg:flex-row gap-5 lg:gap-8 py-5 lg:py-0 text-sm lg:items-center"}>
+ ${NAV.map(x=>html`<a key=${x} href=${'#'+x.toLowerCase()} onClick=${e=>{setOpen(false);go(x.toLowerCase())(e)}} className="hover:text-accent">${x}</a>`)}
+ <span className="flex items-center gap-2 text-xs text-muted lg:border-l border-line lg:pl-8"><i className="w-1.5 h-1.5 rounded-full bg-accent"></i>Available for opportunities</span></div></nav></header>`}
+
+/* Architectural study: arches, stair and sun */
+function Arch(){return html`<figure className="m-0"><svg viewBox="0 0 400 500" className="w-full" role="img" aria-label="Abstract architectural composition of an arch and stairs">
+ <rect width="400" height="500" fill="var(--wash)"/><path d="M70 500V210a130 130 0 01260 0v290" fill="var(--accent)"/><path d="M125 500V225a75 75 0 01150 0v275" fill="var(--paper)"/>
+ <path d="M125 500h150v-200h-30v40h-30v40h-30v40h-30v40h-30z" fill="var(--line)"/><circle cx="200" cy="232" r="24" fill="var(--ink)"/><path d="M0 120H400M352 0V500" stroke="var(--ink)" strokeWidth=".6"/></svg>
+ <figcaption className="mt-3 font-serif text-lg text-muted">Structure, light and a way up.</figcaption></figure>`}
+
+function Mock({i}){const b=(x,y,w,h,f='var(--line)')=>html`<rect key=${x+'-'+y} x=${x} y=${y} width=${w} height=${h} fill=${f}/>`;
+ const art=[
+  [b(70,70,190,260,'var(--paper)'),...[0,1,2,3,4,5,6].map(k=>b(95,105+k*28,k%3?140:105,6)),b(95,161,140,14,'var(--accent)'),b(300,120,230,70,'var(--paper)'),b(320,145,160,6),b(350,220,180,100,'var(--ink)')],
+  [b(70,60,130,280,'var(--paper)'),...[0,1,2,3].map(k=>b(90,100+k*34,90,6)),b(240,80,290,60,'var(--accent)'),b(240,165,290,60,'var(--paper)'),b(240,250,290,60,'var(--paper)'),b(260,192,190,6),b(260,277,220,6)],
+  [b(60,50,480,300,'var(--paper)'),...[80,140,110,190,160,230].map((h,k)=>b(100+k*68,310-h,38,h,k==5?'var(--accent)':'var(--line)')),html`<path key="l" d="M119 200L187 160L255 175L323 110L391 125L459 70" fill="none" stroke="var(--ink)" strokeWidth="2"/>`],
+  [b(90,55,420,290,'var(--paper)'),b(90,55,420,30,'var(--ink)'),b(125,125,200,16,'var(--ink)'),b(125,160,160,6),b(125,180,180,6),b(125,225,90,28,'var(--accent)'),html`<circle key="c" cx="415" cy="205" r="62" fill="var(--line)"/>`]];
+ return html`<svg viewBox="0 0 600 400" className="w-full bg-wash" role="img" aria-label="Illustrative mockup">${art[i]}</svg>`}
+
+function Contact(){const [f,setF]=useState({name:'',email:'',message:''});const [note,setNote]=useState('');
+ const send=async e=>{e.preventDefault();const body=f.message+'\n\nFrom '+f.name+' ('+f.email+')';
+  if(ME.email){location.href='mailto:'+ME.email+'?subject='+encodeURIComponent('Portfolio enquiry from '+f.name)+'&body='+encodeURIComponent(body);setNote('Your email app should open. Send the draft to finish.');return}
+  try{await navigator.clipboard.writeText(body);setNote('Message copied. It has not been sent: an email address still needs to be added to this site.')}catch(x){setNote('Not sent: an email address still needs to be added to this site. Please copy your message.')}};
+ const field=(k,label,type)=>html`<label className="block text-xs text-muted">${label}<${type=='area'?'textarea':'input'} required rows=${type=='area'?4:undefined} type=${type=='area'?undefined:type} value=${f[k]} onChange=${e=>setF({...f,[k]:e.target.value})} className="mt-2 w-full bg-transparent border-b border-line py-2 text-base text-ink focus:border-accent"/></label>`;
+ return html`<form onSubmit=${send} className="space-y-8">${field('name','Name','text')}${field('email','Email','email')}${field('message','Message','area')}
+ <button className="bg-ink text-paper px-7 py-4 text-sm hover:bg-accent transition-colors">${ME.email?'Write email':'Copy message'}</button><p role="status" className="text-sm text-accent">${note}</p></form>`}
+
+function App(){return html`<div id="top"><${Nav}/><main>
+ <section className=${wrap+" grid lg:grid-cols-12 gap-12 py-16 md:py-24 items-end"}>
+ <${Reveal} className="lg:col-span-8"><p className="text-[11px] tracking-[.2em] text-muted mb-8">SOFTWARE DEVELOPER · AI ENTHUSIAST · PROBLEM SOLVER</p>
+ <h1 className="font-serif font-medium text-[clamp(3.2rem,8vw,7rem)] leading-[.92] tracking-tight">Turning complex ideas into thoughtful digital solutions.</h1>
+ <p className="mt-10 max-w-lg leading-8 text-muted">Hello, I’m Shruti. I explore the intersection of software engineering, artificial intelligence, automation, and data to build practical digital experiences.</p>
+ <div className="mt-10 flex flex-wrap items-center gap-8"><a href="#projects" onClick=${go('projects')} className="bg-ink text-paper px-7 py-4 text-sm hover:bg-accent">Explore my work</a><a href="#contact" onClick=${go('contact')} className=${link}>Get in touch</a><a href=${ME.github} target="_blank" rel="noopener noreferrer" className=${link}><${Icon} n="Github"/>GitHub</a></div><//>
+ <div className="lg:col-span-4 max-w-sm"><${Arch}/></div></section>
+
+ <section id="about" className="border-t border-line"><div className=${wrap+" grid md:grid-cols-12 gap-10 py-24"}><${H} n="01">A little about my journey.<//>
+ <${Reveal} className="md:col-span-7 md:col-start-6"><p className="font-serif text-3xl leading-snug">I’m a Computer Science graduate interested in building intelligent applications and solving real-world problems through technology.</p>
+ <p className="mt-8 leading-8 text-muted max-w-xl">My work and learning span backend development, AI-powered applications, software testing, and data analytics. I enjoy experimenting with emerging technologies, understanding how systems work, and transforming ideas into functional products.</p><//></div></section>
+
+ <section id="expertise" className="border-t border-line"><div className=${wrap+" grid md:grid-cols-12 gap-10 py-24"}><${H} n="02">Expertise<//>
+ <ol className="md:col-span-8">${SKILLS.map(([t,s],i)=>html`<li key=${t} className="grid sm:grid-cols-2 gap-3 border-b border-line py-8 first:pt-0"><h3 className="font-serif text-3xl"><span className="font-sans text-xs text-muted mr-4">0${i+1}</span>${t}</h3><p className="text-sm leading-7 text-muted">${s}.</p></li>`)}</ol></div></section>
+
+ <section id="projects" className="border-t border-line"><div className=${wrap+" py-24"}><h2 className="font-serif text-5xl md:text-7xl max-w-2xl leading-[.95] mb-20">Projects that reflect my curiosity.</h2>
+ ${PROJECTS.map(([t,d,tags,url,img],i)=>html`<${Reveal} key=${t} className="grid lg:grid-cols-12 gap-8 lg:gap-12 border-t border-line py-12 lg:py-20 items-end">
+ <figure className=${"m-0 "+(i%2?'lg:col-span-7 lg:col-start-6 lg:order-2':'lg:col-span-8')}>${img?html`<img src=${img} alt=${t+' screenshot'} className="w-full"/>`:html`<${Mock} i=${i}/>`}${!img&&html`<figcaption className="mt-2 text-xs text-muted">Illustrative mockup</figcaption>`}</figure>
+ <div className=${i%2?'lg:col-span-5 lg:col-start-1 lg:row-start-1':'lg:col-span-4'}><p className="text-xs text-accent mb-3">Project 0${i+1}</p><h3 className="font-serif text-4xl md:text-5xl">${t}</h3><p className="my-5 leading-7 text-muted">${d}</p>
+ <p className="text-xs leading-6 border-y border-line py-3 mb-6">${tags.join(' / ')}</p><a className=${link} href=${url||ME.github} target="_blank" rel="noopener noreferrer">${url?'View repository':'Visit my GitHub profile'}<${Icon} n="ArrowUpRight"/></a></div><//>`)}</div></section>
+
+ <section id="experience" className="border-t border-line"><div className=${wrap+" grid md:grid-cols-12 gap-10 py-24"}><${H} n="03">Experience<//>
+ <ol className="md:col-span-7 md:col-start-6 border-l border-line">${[['IIT Kanpur','Project Associate, working on AI agents and Gen AI tools.'],['Motherson Technology Services','Web Development Internship'],['AI and Software Development','Project-based experience involving backend development, AI integration, prompt engineering and testing.']].map(([a,b])=>html`<li key=${a} className="relative pl-8 pb-14 last:pb-0"><i className="absolute -left-[5px] top-3 w-2.5 h-2.5 rounded-full bg-paper border border-accent"></i><h3 className="font-serif text-3xl">${a}</h3><p className="mt-3 text-muted leading-7">${b}</p></li>`)}</ol></div></section>
+
+ <section id="contact" className="border-t border-line bg-wash"><div className=${wrap+" grid lg:grid-cols-12 gap-16 py-24 md:py-32"}>
+ <div className="lg:col-span-7"><h2 className="font-serif text-6xl md:text-8xl leading-[.92]">Have an idea? Let’s make it happen.</h2><p className="mt-8 max-w-md leading-8 text-muted">I’m open to interesting opportunities, collaborations, and conversations around technology.</p>
+ <ul className="mt-10 space-y-5">${[['Mail','Email',ME.email&&'mailto:'+ME.email],['Github','GitHub',ME.github],['Linkedin','LinkedIn',ME.linkedin]].map(([n,l,u])=>html`<li key=${l} className="flex items-center gap-3 text-sm"><${Icon} n=${n}/>${u?html`<a href=${u} target="_blank" rel="noopener noreferrer" className=${link}>${l}</a>`:html`<span className="text-muted">${l}: to be added</span>`}</li>`)}</ul></div>
+ <div className="lg:col-span-5"><${Contact}/></div></div></section></main>
+ <footer className=${wrap+" flex flex-wrap justify-between gap-4 py-10 text-xs text-muted"}><span>Thanks for visiting. See you again!</span></footer></div>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
